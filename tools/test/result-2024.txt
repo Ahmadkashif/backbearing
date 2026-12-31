@@ -1,0 +1,15 @@
+2024: 73 reports, 14 releases
+Traced: right place first                    30 of 73 41% (35 to 51%)
+Upwind line: right place first               44 of 73 60% (52 to 69%)
+Nearest: right place first                   14 of 73 19% (13 to 29%)
+Traced: right place among the fits           71 of 73 97% (93 to 100%)
+Within 45 degrees of upwind: right place in  60 of 73 82% (76 to 89%)
+Places called a fit, of 5: 4.22  within 45 degrees: 2.85
+Reports where nothing fits: 1
+All releases 14 | together, traced 13 | upwind line 11 | nearest 4
+Releases with 3 or more reports 10 | together, traced 10 | upwind line 7 | nearest 2
+Releases with 1 or 2 reports 4 | together, traced 3 | upwind line 4 | nearest 2
+Top share 0 to 0.3: 3 right 1
+Top share 0.3 to 0.5: 52 right 15
+Top share 0.5 to 0.7: 15 right 11
+Top share 0.7 to 1.01: 3 right 3

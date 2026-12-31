@@ -1,0 +1,15 @@
+2024, airport wind: 73 reports, 14 releases
+Traced: right place first                    19 of 73 26% (12 to 41%)
+Upwind line: right place first               17 of 73 23% (9 to 38%)
+Nearest: right place first                   14 of 73 19% (13 to 29%)
+Traced: right place among the fits           26 of 73 36% (19 to 52%)
+Within 45 degrees of upwind: right place in  18 of 73 25% (14 to 40%)
+Places called a fit, of 5: 1.70  within 45 degrees: 1.11
+Reports where nothing fits: 34
+All releases 14 | together, traced 6 | upwind line 4 | nearest 4
+Releases with 3 or more reports 10 | together, traced 5 | upwind line 3 | nearest 2
+Releases with 1 or 2 reports 4 | together, traced 1 | upwind line 1 | nearest 2
+Top share 0 to 0.3: 11 right 3
+Top share 0.3 to 0.5: 32 right 8
+Top share 0.5 to 0.7: 13 right 3
+Top share 0.7 to 1.01: 17 right 5

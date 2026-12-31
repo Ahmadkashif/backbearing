@@ -1,0 +1,7 @@
+Lead 1 to 1.5 times: 3 of 5 right
+Lead 1.5 to 2 times: 2 of 3 right
+Lead 2 to 4 times: 5 of 6 right
+Lead 4 to more times: 17 of 17 right
+Two or more reports: 25 of 29 right. One report: 2 of 2
+2022, clear in the product: 8 of 15, right 8
+2024, clear in the product: 9 of 14, right 9
