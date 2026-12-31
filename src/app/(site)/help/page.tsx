@@ -19,6 +19,7 @@ const parts: [string, string, [string, string][]][] = [
     ["Two smells got mixed into one event", "Open the event, change the report, and give it a new event of its own. You can move it back the same way."]]],
   ["log", "The log", [
     ["Can we change a settled event?", "Yes. The history keeps who changed it and when. A new report never joins an event that is settled."],
+    ["Why can't I delete this report?", "Its event was settled, so only an owner can delete or move its reports, or take out the work and wind of those hours. That stays so when the event is opened again. The Workspace page shows who the owners are. An owner can make a second person an owner there, for days away."],
     ["What does the agency get?", "What you send. The PDF of one event has the reports, the wind, the fits, the site visit and the cause. The CSV has the whole log. We send nothing to anyone."],
     ["Does this meet our permit?", "We can't say. Permits differ in what they ask for. Compare the PDF and the CSV with yours, and ask your agency."]]],
 ];

@@ -4,7 +4,7 @@ import { zoneOk } from "../engine/clock.ts";
 export type SiteRow = { id: string; workspace_id: string; name: string; lat: number; lon: number; reach: number; zone: string };
 export type AreaRow = { id: string; site_id: string; name: string; kind: Kind; x: number; y: number; width: number; notes: string; closed: number };
 export type Cause = "open" | "area" | "elsewhere" | "unknown";
-export type EventRow = { id: string; site_id: string; cause: Cause; cause_area: string | null; cause_name: string; wind_first: string; settled_by: string; settled_on: string; why: string; done: string; visit: string; updated_at: string };
+export type EventRow = { id: string; site_id: string; cause: Cause; cause_area: string | null; cause_name: string; wind_first: string; settled_by: string; settled_on: string; why: string; done: string; visit: string; updated_at: string; finished_at: string | null };
 export type ReportRow = { id: string; site_id: string; event_id: string; at: number; exact: number; x: number; y: number; strength: number | null; smell: string; came: Came; ref: string; note: string; created_at: string };
 export type ActivityRow = { id: string; site_id: string; area_id: string; starts: number; ends: number; what: string };
 

@@ -7,6 +7,7 @@ import { local, sayDay, sayTime } from "@/engine/clock";
 import { whereIs } from "@/engine/geo";
 import { cautions, headline, many } from "@/engine/say";
 import { eventReports, getAreas, getLines, getSite, goingOn, readEvent } from "@/product/book";
+import { askOwner, canDelete } from "@/product/finished";
 import { cames, causes, type EventRow, strengths } from "@/product/model";
 import { areaMarks, found, picture, span } from "@/product/view";
 import { pageWorkspace } from "@/server/page";
@@ -39,7 +40,7 @@ export default async function Page({ params }: PageProps<"/app/events/[id]">) {
           <p><a className="button quiet" href={`/api/events/${event.id}/paper`}>Page for the agency (PDF)</a></p>
         </div>
       </div>
-      <section aria-labelledby="reports"><h2 id="reports">The reports</h2><ol className="plain lines told">{reports.map((r, i) => <li key={r.id}><p><span className="letter pin-letter">{i + 1}</span><strong>{sayTime(local(r.at, site.zone))}{r.exact ? "" : ", roughly"}</strong>, {whereIs(r)}.{r.strength ? ` Strength ${strengths[r.strength]}.` : ""}{r.smell && ` ${r.smell}.`}<br /><span className="small">{cames[r.came]}{r.ref && `, number ${r.ref}`}{r.note && `. "${r.note}"`}</span></p><Editable kind="report" site={site} marks={marks} report={r} events={others} mark={String(i + 1)} name={`report ${i + 1}`} /></li>)}</ol></section>
+      <section aria-labelledby="reports"><h2 id="reports">The reports</h2><ol className="plain lines told">{reports.map((r, i) => <li key={r.id}><p><span className="letter pin-letter">{i + 1}</span><strong>{sayTime(local(r.at, site.zone))}{r.exact ? "" : ", roughly"}</strong>, {whereIs(r)}.{r.strength ? ` Strength ${strengths[r.strength]}.` : ""}{r.smell && ` ${r.smell}.`}<br /><span className="small">{cames[r.came]}{r.ref && `, number ${r.ref}`}{r.note && `. "${r.note}"`}</span></p><Editable kind="report" site={site} marks={marks} report={r} events={others} mark={String(i + 1)} name={`report ${i + 1}`} kept={!canDelete(ws, event)} /></li>)}</ol>{!canDelete(ws, event) && <p className="small">This event was settled. {askOwner(ws, "delete or move its reports")}</p>}</section>
     </>
   );
 }
