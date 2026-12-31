@@ -1,0 +1,3 @@
+/** A windsock seen from above on a compass needle: the striped half points where the air goes, the open ring where it came from. Same drawing as brand/symbol.svg. */
+export const Mark = () => <g transform="rotate(45 20 20)"><path d="M13.2 15 16.4 38h7.2L26.8 15z" fill="var(--sock, #e8590c)" /><path d="M14.05 21h11.9l-.85 6h-10.2zM15.7 33h8.6l-.7 5h-7.2z" fill="var(--paper, #fff)" /><path d="M13.2 15 16.4 38h7.2L26.8 15z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" /><circle cx="20" cy="9.6" r="6.8" fill="none" stroke="currentColor" strokeWidth="3.6" /></g>;
+export const Logo = () => <span className="lockup"><svg viewBox="0 0 40 40" aria-hidden="true"><Mark /></svg><span>Backbearing</span></span>;
