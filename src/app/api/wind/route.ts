@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { instant } from "@/engine/clock";
-import { getSite } from "@/product/book";
+import { getSite, settledIn } from "@/product/book";
+import { assertCanDelete } from "@/product/finished";
 import { WindDay, WindLines } from "@/product/model";
 import { api } from "@/server/api";
 import { db } from "@/server/db";
@@ -20,6 +21,8 @@ export const DELETE = api(async ({ ws, body }) => {
   const { siteId, from, to } = await body(WindDay), site = getSite(ws, siteId);
   const a = instant(`${from}T00:00`, site.zone), b = instant(`${to}T23:59`, site.zone);
   if (a === null || b === null || b < a) throw new Oops(400, "The last day must be on or after the first day.");
+  const event = settledIn(ws, site.id, a, b + 59_999, 4 * 3_600_000);
+  if (event) assertCanDelete(ws, event, "An event of these days was settled with this wind.", "take it out");
   const { changes } = db().prepare("delete from wind where workspace_id = ? and site_id = ? and at between ? and ?").run(ws.id, site.id, a, b + 59_999);
   ws.record("wind.deleted", `${changes.toLocaleString("en-US")} readings, ${site.name}, ${from} to ${to}`);
   return { deleted: changes };

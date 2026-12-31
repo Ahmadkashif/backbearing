@@ -1,5 +1,6 @@
-import { getAreas, getSite, insideSite } from "@/product/book";
-import { AreaChange, type AreaRow } from "@/product/model";
+import { getAreas, getSite, insideSite, settledIn } from "@/product/book";
+import { assertCanDelete } from "@/product/finished";
+import { type ActivityRow, AreaChange, type AreaRow } from "@/product/model";
 import { api } from "@/server/api";
 import { Oops } from "@/server/errors";
 
@@ -14,6 +15,9 @@ export const PATCH = api(async ({ ws, params, body }) => {
 export const DELETE = api(({ ws, params }) => {
   const old = ws.data.get<AreaRow>("area", params.id!, "That area");
   if (ws.data.list("event", { where: { cause_area: old.id }, limit: 1 }).length) throw new Oops(409, "An event was settled on this area, so it stays in the record. Close it instead.");
+  // Its lines of work go with it.
+  const event = ws.data.list<ActivityRow>("activity", { where: { area_id: old.id }, limit: 100_000 }).map((a) => settledIn(ws, a.site_id, a.starts, a.ends)).find(Boolean);
+  if (event) assertCanDelete(ws, event, `The work logged on ${old.name} is part of an event that was settled.`, "delete this area");
   ws.data.remove("area", old.id);
   ws.record("area.deleted", old.name);
 });

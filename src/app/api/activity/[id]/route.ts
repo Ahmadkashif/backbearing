@@ -1,4 +1,5 @@
-import { getSite, when } from "@/product/book";
+import { getSite, settledIn, when } from "@/product/book";
+import { assertCanDelete } from "@/product/finished";
 import { ActivityChange, type ActivityRow, type AreaRow } from "@/product/model";
 import { api } from "@/server/api";
 import { Oops } from "@/server/errors";
@@ -12,4 +13,9 @@ export const PATCH = api(async ({ ws, params, body }) => {
   ws.record("activity.changed", activity.what, old, activity);
   return { activity };
 });
-export const DELETE = api(({ ws, params }) => { const old = ws.data.remove<ActivityRow>("activity", params.id!, "That line"); ws.record("activity.deleted", old.what); });
+export const DELETE = api(({ ws, params }) => {
+  const old = ws.data.get<ActivityRow>("activity", params.id!, "That line"), event = settledIn(ws, old.site_id, old.starts, old.ends);
+  if (event) assertCanDelete(ws, event, "This line is part of an event that was settled.");
+  ws.data.remove("activity", old.id);
+  ws.record("activity.deleted", old.what);
+});

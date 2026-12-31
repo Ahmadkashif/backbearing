@@ -12,6 +12,6 @@ export const PATCH = api(async ({ ws, params, body }) => {
   const open = g.cause === "open", first = readEvent(ws, reports, getAreas(ws, site.id), old).joined.first ?? "";
   const event = ws.data.update<EventRow>("event", old.id, { cause: g.cause, cause_area: area?.id ?? null, cause_name: area?.name ?? "", wind_first: open ? "" : first, settled_by: open ? "" : g.by, settled_on: open ? "" : local(Date.now(), site.zone).slice(0, 10), why: g.why, done: g.done, visit: g.visit });
   const subject = `${site.name}, ${local(reports[0]!.at, site.zone).replace("T", " ")}`;
-  ws.record(open ? "event.saved" : "event.settled", open ? subject : `${subject}: ${area?.name ?? causes[g.cause].toLowerCase()}`, old, event);
+  ws.record(open ? (old.cause === "open" ? "event.saved" : "event.reopened") : "event.settled", open ? subject : `${subject}: ${area?.name ?? causes[g.cause].toLowerCase()}`, old, event);
   return { event };
 });

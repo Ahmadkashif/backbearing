@@ -4,6 +4,7 @@ import { join, type Joined, type Smelled } from "../engine/join.ts";
 import type { Area, Point, Wind } from "../engine/trace.ts";
 import { db } from "../server/db.ts";
 import { Oops } from "../server/errors.ts";
+import type { Finished } from "./finished.ts";
 import type { Scoped } from "../server/scoped.ts";
 import type { ActivityRow, AreaRow, EventRow, ReportRow, SiteRow } from "./model.ts";
 
@@ -44,6 +45,9 @@ export function goingOn(ws: Shop, site: string, reports: ReportRow[]): ActivityR
   const t = reports.map((r) => r.at);
   return db().prepare("select * from activity where workspace_id = ? and site_id = ? and starts <= ? and ends >= ? order by starts").all(ws.id, site, Math.max(...t), Math.min(...t) - HOUR) as ActivityRow[];
 }
+
+/** The first event settled once whose hours touch this stretch of time. `lead` is how far before its first report an event looks. */
+export const settledIn = (ws: Shop, site: string, from: number, to: number, lead = HOUR) => db().prepare("select e.id, e.finished_at from event e join report r on r.event_id = e.id where e.workspace_id = ? and e.site_id = ? and e.finished_at is not null group by e.id having max(r.at) >= ? and min(r.at) - ? <= ? order by min(r.at) limit 1").get(ws.id, site, from, lead, to) as (Finished & { id: string }) | undefined;
 
 export function when(site: SiteRow, text: string) {
   const t = instant(text, site.zone);

@@ -118,13 +118,13 @@ export function ActivityForm({ site, areas, row, done }: { site: SiteRow; areas:
   );
 }
 /** A list line with its own form behind a Change button. */
-export function Editable({ kind, site, areas, marks, area, row, report, events, mark, name }: { kind: "area" | "activity" | "report"; site: SiteRow; areas?: AreaRow[]; marks?: Mark[]; area?: AreaRow; row?: ActivityRow; report?: ReportRow; events?: [string, string][]; mark?: string; name: string }) {
+export function Editable({ kind, site, areas, marks, area, row, report, events, mark, name, kept }: { /** Part of a settled event, and this person is not an owner */ kept?: boolean; kind: "area" | "activity" | "report"; site: SiteRow; areas?: AreaRow[]; marks?: Mark[]; area?: AreaRow; row?: ActivityRow; report?: ReportRow; events?: [string, string][]; mark?: string; name: string }) {
   const [open, setOpen] = useState(false), id = (area ?? row ?? report)!.id, path = { area: "areas", activity: "activity", report: "reports" }[kind], close = () => setOpen(false);
   return <>
     <span className="row"><button type="button" className="quiet" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "Change"}<span className="unseen"> {name}</span></button>
       {area && <Do path={`/api/areas/${id}`} method="PATCH" body={{ closed: !area.closed }}>{area.closed ? "Open again" : "Close area"}</Do>}
-      <Do path={`/api/${path}/${id}`} method="DELETE" confirm={`Delete ${name}?`} then={kind === "report" ? `/app/events/${report!.event_id}` : "reload"}>Delete</Do></span>
-    {open && <div className="edit">{area ? <AreaForm site={site} areas={marks!} area={area} done={close} /> : row ? <ActivityForm site={site} areas={areas!} row={row} done={close} /> : <ReportForm site={site} areas={marks!} report={report} events={events} mark={mark} done={close} />}</div>}
+      {!kept && <Do path={`/api/${path}/${id}`} method="DELETE" confirm={`Delete ${name}${area ? " and the work logged on it" : ""}?`} then={kind === "report" ? `/app/events/${report!.event_id}` : "reload"}>Delete</Do>}</span>
+    {open && <div className="edit">{area ? <AreaForm site={site} areas={marks!} area={area} done={close} /> : row ? <ActivityForm site={site} areas={areas!} row={row} done={close} /> : <ReportForm site={site} areas={marks!} report={report} events={kept ? undefined : events} mark={mark} done={close} />}</div>}
   </>;
 }
 
